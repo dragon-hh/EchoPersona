@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EchoPersona Skill Value Map</title>
+  <style>
+    :root {
+      --paper: #f7f5ef;
+      --ink: #171717;
+      --muted: #66635b;
+      --line: #d8d2c3;
+      --panel: #fffdf7;
+      --charcoal: #222426;
+      --green: #14a46c;
+      --cyan: #1788a6;
+      --red: #c84b31;
+      --yellow: #d6a217;
+      --violet: #7452a3;
+      --shadow: 0 18px 50px rgba(23, 23, 23, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(23, 23, 23, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(0deg, rgba(23, 23, 23, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+        var(--paper);
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .shell {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) minmax(260px, 420px);
+      gap: 18px;
+      align-items: center;
+      padding: 18px clamp(18px, 4vw, 44px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(247, 245, 239, 0.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      line-height: 1.05;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .searchbox {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border: 2px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .searchbox input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      padding: 12px 14px;
+      color: var(--ink);
+      background: transparent;
+      outline: none;
+    }
+
+    .searchbox button {
+      width: 46px;
+      border: 0;
+      border-left: 1px solid var(--line);
+      background: var(--charcoal);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 500px);
+      gap: clamp(22px, 4vw, 48px);
+      align-items: stretch;
+      padding: 38px clamp(18px, 4vw, 44px) 26px;
+    }
+
+    .summary {
+      display: grid;
+      align-content: start;
+      gap: 22px;
+    }
+
+    .summary h2 {
+      max-width: 940px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 46px;
+      line-height: 1.04;
+      font-weight: 800;
+    }
+
+    .summary .lead {
+      max-width: 820px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      max-width: 760px;
+    }
+
+    .metric {
+      min-height: 84px;
+      border: 2px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 4px 4px 0 rgba(23, 23, 23, 0.9);
+      padding: 12px;
+    }
+
+    .metric strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .flow-panel {
+      position: relative;
+      min-height: 340px;
+      border: 2px solid var(--ink);
+      background: var(--charcoal);
+      color: #fff;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .flow-panel header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .flow-panel h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+    }
+
+    .flow-panel p {
+      margin: 4px 0 0;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .flow-svg {
+      display: block;
+      width: 100%;
+      height: 270px;
+    }
+
+    .pulse-line {
+      stroke-dasharray: 12 10;
+      animation: dash 2.6s linear infinite;
+    }
+
+    @keyframes dash {
+      to {
+        stroke-dashoffset: -44;
+      }
+    }
+
+    .node-dot {
+      animation: breathe 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .node-dot:nth-of-type(2n) {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 1; }
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) auto;
+      gap: 14px;
+      padding: 16px clamp(18px, 4vw, 44px) 20px;
+      align-items: center;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--panel);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 120ms ease, background 120ms ease;
+      white-space: nowrap;
+    }
+
+    .chip:hover,
+    .chip.active {
+      transform: translateY(-1px);
+      background: var(--green);
+      color: #fff;
+    }
+
+    .view-toggle {
+      display: inline-grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: 2px solid var(--ink);
+      background: var(--panel);
+    }
+
+    .view-toggle button {
+      border: 0;
+      padding: 9px 12px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .view-toggle button.active {
+      background: var(--charcoal);
+      color: #fff;
+    }
+
+    .content {
+      padding: 0 clamp(18px, 4vw, 44px) 52px;
+    }
+
+    .rail {
+      display: none;
+      gap: 18px;
+      margin-bottom: 28px;
+      padding: 18px;
+      border: 2px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .rail.active {
+      display: grid;
+    }
+
+    .rail h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+    }
+
+    .lane {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(120px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .lane-step {
+      min-width: 120px;
+      border: 1px solid var(--ink);
+      background: #f0efe8;
+      padding: 10px;
+    }
+
+    .lane-step strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .lane-step span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid.compact .skill-card {
+      min-height: 248px;
+    }
+
+    .skill-card {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      min-height: 390px;
+      border: 2px solid var(--ink);
+      background: var(--panel);
+      box-shadow: 5px 5px 0 rgba(23, 23, 23, 0.92);
+      overflow: hidden;
+    }
+
+    .skill-card.hidden {
+      display: none;
+    }
+
+    .card-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 14px 14px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-head h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+
+    .path {
+      margin-top: 7px;
+      color: var(--muted);
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 26px;
+      border: 1px solid var(--ink);
+      padding: 4px 8px;
+      font-size: 11px;
+      white-space: nowrap;
+      background: #fff;
+    }
+
+    .tag.manual { background: #ffe1d6; }
+    .tag.auto { background: #d9f5ea; }
+    .tag.global { background: #dceff5; }
+    .tag.project { background: #fff1c5; }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-body {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .slot {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .slot b {
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .slot p {
+      margin: 0;
+      color: #32302c;
+      font-size: 13px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .empty {
+      display: none;
+      padding: 30px;
+      border: 2px dashed var(--muted);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.5);
+      text-align: center;
+    }
+
+    .empty.active {
+      display: block;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1080px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar,
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      .summary h2 {
+        font-size: 34px;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-card {
+        min-height: auto;
+      }
+
+      .slot {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">S</div>
+        <div>
+          <h1>Skill Value Map</h1>
+          <p>EchoPersona 当前 skill 集合的价值、功能、流程与设计理念</p>
+        </div>
+      </div>
+      <div class="searchbox">
+        <input id="search" type="search" placeholder="搜索 skill、用途、流程或理念" autocomplete="off" />
+        <button id="clearSearch" title="清空搜索" aria-label="清空搜索">×</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="summary">
+        <h2>这些 skill 不是命令菜单，而是一套把模糊工作变成可交付切片的操作系统。</h2>
+        <p class="lead">
+          页面基于当前工作区的 <code>.agents/skills</code> 与用户级 <code>C:\Users\PC\.agents\skills</code> 中的真实 <code>SKILL.md</code> 汇总。
+          每张卡片按四个问题组织：它解决什么价值问题、能做什么、怎么工作、背后的设计判断是什么。
+        </p>
+        <div class="metrics">
+          <div class="metric"><strong id="totalCount">38</strong><span>纳入展示的 skill</span></div>
+          <div class="metric"><strong id="manualCount">0</strong><span>显式调用入口</span></div>
+          <div class="metric"><strong id="globalCount">0</strong><span>用户级全局 skill</span></div>
+          <div class="metric"><strong id="visibleCount">0</strong><span>当前筛选结果</span></div>
+        </div>
+      </div>
+
+      <aside class="flow-panel">
+        <header>
+          <div>
+            <h3>主工作流</h3>
+            <p>从想法到交付的常见路径，实际执行时按上下文分支。</p>
+          </div>
+          <span class="tag global">animated svg</span>
+        </header>
+        <svg class="flow-svg" viewBox="0 0 520 270" role="img" aria-label="skill workflow animation">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#f7f5ef"></path>
+            </marker>
+          </defs>
+          <path class="pulse-line" d="M 38 132 C 96 42, 160 42, 222 128 S 352 216, 470 86" fill="none" stroke="#f7f5ef" stroke-width="4" marker-end="url(#arrow)"></path>
+          <path d="M 48 206 C 150 176, 228 206, 318 178 S 420 132, 482 190" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"></path>
+          <g fill="#14a46c" stroke="#f7f5ef" stroke-width="2">
+            <circle class="node-dot" cx="38" cy="132" r="11"></circle>
+            <circle class="node-dot" cx="128" cy="56" r="11"></circle>
+            <circle class="node-dot" cx="222" cy="128" r="11"></circle>
+            <circle class="node-dot" cx="338" cy="202" r="11"></circle>
+            <circle class="node-dot" cx="470" cy="86" r="11"></circle>
+          </g>
+          <g fill="#fff" font-size="13" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+            <text x="20" y="164">ask-matt</text>
+            <text x="88" y="36">grill</text>
+            <text x="190" y="104">model</text>
+            <text x="302" y="232">issue</text>
+            <text x="430" y="64">ship</text>
+          </g>
+          <g fill="rgba(255,255,255,0.72)" font-size="11" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+            <text x="24" y="185">选路线</text>
+            <text x="78" y="22">压清问题</text>
+            <text x="166" y="88">留下词汇与决策</text>
+            <text x="276" y="250">切成可抓取任务</text>
+            <text x="398" y="48">测试、审查、交付</text>
+          </g>
+        </svg>
+      </aside>
+    </section>
+
+    <section class="controls">
+      <div class="chips" id="chips"></div>
+      <div class="view-toggle" aria-label="视图切换">
+        <button class="active" data-view="full">完整</button>
+        <button data-view="compact">紧凑</button>
+      </div>
+    </section>
+
+    <main class="content">
+      <section class="rail active" id="workflowRail">
+        <h3>建议阅读顺序</h3>
+        <div class="lane">
+          <div class="lane-step"><strong>ask-matt</strong><span>先判断要走哪条 skill 流程。</span></div>
+          <div class="lane-step"><strong>grill-with-docs</strong><span>把模糊意图问到可建模。</span></div>
+          <div class="lane-step"><strong>domain-modeling</strong><span>沉淀词汇、上下文与 ADR。</span></div>
+          <div class="lane-step"><strong>research / prototype</strong><span>用证据或试验回答不确定问题。</span></div>
+          <div class="lane-step"><strong>to-prd</strong><span>把会话压成产品/工程规格。</span></div>
+          <div class="lane-step"><strong>to-issues</strong><span>切成可独立完成的纵向切片。</span></div>
+          <div class="lane-step"><strong>implement / tdd</strong><span>按单个 issue 实现并建立反馈。</span></div>
+          <div class="lane-step"><strong>code-review / handoff</strong><span>用审查和交接收口。</span></div>
+        </div>
+      </section>
+      <div class="grid" id="skillGrid"></div>
+      <div class="empty" id="emptyState">没有匹配的 skill。换个关键词或清空筛选。</div>
+      <p class="footer-note">
+        注：显式调用表示该 skill 的当前文件或策略更适合作为用户点名入口；自动触发表示 description 明确面向模型匹配。全局路径指 <code>C:\Users\PC\.agents\skills</code>，项目路径指 <code>E:\projects\codexProjects\EchoPersona\.agents\skills</code>。
+      </p>
+    </main>
+  </div>
+
+  <script>
+    const skills = [
+      {
+        name: "ask-matt",
+        group: "路线选择",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/ask-matt",
+        value: "降低认知负担。用户不需要记住全部 skill，只要用它选择合适的工作流。",
+        functionText: "作为 router，把想法、原型、PRD、issue、实现、交接、架构健康等路径串起来。",
+        workflow: "先判断当前工作处在 idea -> ship 的哪一段，再推荐 grill、prototype、to-prd、to-issues、implement 等下一步。",
+        philosophy: "skill 体系需要一个人类可记住的入口。它承认 skill 过多会产生 cognitive load，所以用路由器代替死记硬背。"
+      },
+      {
+        name: "grill-with-docs",
+        group: "发现与建模",
+        invocation: "显式调用",
+        location: "global",
+        path: "C:/Users/PC/.agents/skills/grill-with-docs",
+        value: "把追问过程变成项目资产，不只得到一次性的答案。",
+        functionText: "组合 grilling 与 domain-modeling，在压清计划时同步创建或更新 glossary、CONTEXT、ADR。",
+        workflow: "启动 grilling 的逐问逐答，同时把已经稳定的术语和决策写入 domain docs。",
+        philosophy: "真正有价值的设计讨论应该留下可追溯文档，避免下一次会话重新发明同一套语言。"
+      },
+      {
+        name: "grilling",
+        group: "发现与建模",
+        invocation: "自动触发",
+        location: "global",
+        path: "C:/Users/PC/.agents/skills/grilling",
+        value: "在动手前暴露不清楚的设计分支，减少后期返工。",
+        functionText: "逐个问题追问计划、约束、分支、依赖和决策，并在可由代码回答时先查代码。",
+        workflow: "一次只问一个问题，给出推荐答案，等待反馈；直到双方对设计树有共同理解才进入实施。",
+        philosophy: "复杂计划不能靠一次性大纲解决。逐问逐答把不确定性压缩到可以行动的程度。"
+      },
+      {
+        name: "domain-modeling",
+        group: "发现与建模",
+        invocation: "自动触发",
+        location: "global",
+        path: "C:/Users/PC/.agents/skills/domain-modeling",
+        value: "让项目语言、边界和决策可复用，减少跨会话漂移。",
+        functionText: "维护 CONTEXT.md、CONTEXT-MAP.md 和 ADR，挑战模糊术语，记录真正定下来的概念。",
+        workflow: "读取现有上下文，提出术语冲突和具体场景，内联更新 glossary，必要时新增 ADR。",
+        philosophy: "代码设计依赖语言稳定。先把领域词汇钉住，后面的 issue、测试和接口才不会各说各话。"
+      },
+      {
+        name: "grill-me",
+        group: "发现与建模",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/grill-me",
+        value: "给没有代码库或不需要留档的想法提供快速高压追问。",
+        functionText: "直接运行 grilling 会话，不额外维护项目文档。",
+        workflow: "进入逐问逐答模式，把计划问到可执行，但不把过程写入 domain docs。",
+        philosophy: "不是所有探索都值得写进仓库。轻量入口保留了追问强度，去掉了文档负担。"
+      },
+      {
+        name: "wayfinder",
+        group: "发现与建模",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/wayfinder",
+        value: "处理单个会话装不下的大块工作，把未知区域画成地图。",
+        functionText: "创建 map issue 和调查 ticket，用 tickets 逐步消除 fog，直到路线清楚。",
+        workflow: "建立共享地图，列出已决策、未知问题、子 ticket，然后逐个解决并把答案回写到地图。",
+        philosophy: "大项目不是一次计划写完，而是在雾里推进。地图只做索引，决策只住在唯一来源。"
+      },
+      {
+        name: "research",
+        group: "发现与建模",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/research",
+        value: "把事实问题交给高可信来源，而不是让实现线程凭记忆猜。",
+        functionText: "启动背景 agent 查官方文档、源码、规范和一手 API，并把结论写成 repo 内 Markdown。",
+        workflow: "明确研究问题，读取 primary sources，引用每个关键事实，保存到项目已有 research 位置。",
+        philosophy: "研究结论必须可追溯。实现线程应该消费有来源的研究笔记，而不是混在聊天里。"
+      },
+      {
+        name: "prototype",
+        group: "发现与建模",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/prototype",
+        value: "用一次性代码回答纸面讨论回答不了的问题。",
+        functionText: "按问题类型生成逻辑原型或 UI 原型，暴露状态和交互感受。",
+        workflow: "先确定要回答的问题，再选择 LOGIC 或 UI 分支；做一个可运行、无持久化、可删除的原型。",
+        philosophy: "原型唯一值得保留的是答案。代码从第一天就标记为 throwaway，避免实验污染产品。"
+      },
+      {
+        name: "to-prd",
+        group: "规格与切片",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/to-prd",
+        value: "把已经讨论清楚的上下文压缩成可执行规格。",
+        functionText: "综合当前会话和代码库状态，生成 PRD，并发布到项目 issue tracker。",
+        workflow: "先读代码和 domain docs，确认测试 seam，再按模板写问题、方案、用户故事、决策和非目标。",
+        philosophy: "PRD 不是重新采访用户，而是把已知内容结构化，成为后续 issue 拆分的稳定输入。"
+      },
+      {
+        name: "to-issues",
+        group: "规格与切片",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/to-issues",
+        value: "把大规格切成多个可以独立抓取的纵向交付单元。",
+        functionText: "从 PRD 或计划生成 tracer bullet issues，每个 issue 都能独立验证。",
+        workflow: "读 spec 和项目状态，必要时预重构，然后切出贯穿 schema、API、UI、测试的薄片。",
+        philosophy: "不要按层水平切任务。每个切片都应该能独立展示价值，适合多 agent 并行。"
+      },
+      {
+        name: "triage",
+        group: "规格与切片",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/triage",
+        value: "让 issue 从混乱输入进入可处理状态机。",
+        functionText: "按 needs-triage、needs-info、ready-for-agent 等角色分类、验证、追问并写 agent brief。",
+        workflow: "查看待处理项，识别 bug/feature/refactor 等类型，必要时追加信息请求或 agent-ready brief。",
+        philosophy: "issue 不是文本桶，而是状态机。每次 triage 都应该让下一位执行者更少猜测。"
+      },
+      {
+        name: "qa",
+        group: "规格与切片",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/qa",
+        value: "把用户口头反馈变成高质量、用户视角的 bug issue。",
+        functionText: "会话式收集 QA 问题，后台探索代码语境，并创建 durable issues。",
+        workflow: "先听用户描述，最多问 2 到 3 个澄清问题，后台读相关代码，判断单 issue 或拆分后入库。",
+        philosophy: "QA 记录应该面向用户行为，而不是泄漏实现细节；代码探索只用于提高 issue 质量。"
+      },
+      {
+        name: "request-refactor-plan",
+        group: "规格与切片",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/request-refactor-plan",
+        value: "把危险的大重构拆成可以持续保持主线可工作的微提交。",
+        functionText: "通过访谈、代码验证、替代方案比较，生成详细 refactor issue。",
+        workflow: "理解问题，核对代码现实，讨论方案和测试，最后输出小到可审查的 commit plan。",
+        philosophy: "重构风险来自步子太大。计划必须让每一步都保持系统可工作，并记录已做决策。"
+      },
+      {
+        name: "implement",
+        group: "实现与验证",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/implement",
+        value: "把 PRD 或单个 issue 变成经过测试和审查的代码变更。",
+        functionText: "执行实现任务，优先使用 TDD，定期跑 typecheck/test，结束后 code-review 并提交。",
+        workflow: "读取 PRD/issue，按 agreed seams 实现，周期性验证，最终运行完整测试并提交当前分支。",
+        philosophy: "实现 skill 是交付线，不是探索线。它应该消费明确规格，并把验证作为工作的一部分。"
+      },
+      {
+        name: "tdd",
+        group: "实现与验证",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/tdd",
+        value: "让实现过程有红绿反馈，而不是靠阅读代码判断正确性。",
+        functionText: "定义好测试、测试 seam、反模式和 red -> green 的循环规则。",
+        workflow: "先确认 public seam，写一个失败测试，只写够通过的实现，再进入下一条纵向 slice。",
+        philosophy: "测试是行为规格，不是实现快照。未确认 seam 前不写测试，避免把测试耦合到内部结构。"
+      },
+      {
+        name: "diagnosing-bugs",
+        group: "实现与验证",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/diagnosing-bugs",
+        value: "把难 bug 从猜测转成可复现、可缩小、可证明的反馈循环。",
+        functionText: "建立 red-capable loop，最小复现，提出假设，补仪表，修根因并加回归测试。",
+        workflow: "先构造失败信号，再最小化输入，逐个假设验证，最后清理临时日志并写 post-mortem。",
+        philosophy: "没有 tight loop 就没有诊断。宁可承认信息不足并补观测，也不要糊一个表面修复。"
+      },
+      {
+        name: "code-review",
+        group: "实现与验证",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/code-review",
+        value: "把审查拆成标准符合性和规格符合性两条独立判断。",
+        functionText: "基于固定 diff 点并行运行 Standards review 和 Spec review，再聚合发现。",
+        workflow: "确认 base ref 和非空 diff，定位 spec 与 standards 文档，启动两个 sub-agent，按严重度汇总。",
+        philosophy: "代码是否写得好、是否实现了该实现的东西，是两个问题。分开审能减少互相污染。"
+      },
+      {
+        name: "resolving-merge-conflicts",
+        group: "实现与验证",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/resolving-merge-conflicts",
+        value: "把冲突解决从机械取舍变成意图恢复。",
+        functionText: "检查 merge/rebase 状态、追溯双方变更来源、解决 hunk、运行检查并完成流程。",
+        workflow: "读历史、PR、issue 和冲突文件，尽量保留双方意图；不 abort，解决后继续 merge 或 rebase。",
+        philosophy: "冲突不是文本问题，是两个意图相遇。解决方案必须来自 primary source，而不是猜。"
+      },
+      {
+        name: "migrate-to-shoehorn",
+        group: "实现与验证",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/migrate-to-shoehorn",
+        value: "清理测试里的危险 `as`，同时保留构造 partial test data 的便利。",
+        functionText: "把测试文件中的 `as Type` 或 `as unknown as Type` 迁移到 @total-typescript/shoehorn。",
+        workflow: "仅处理测试代码，安装依赖，按 fromPartial/fromAny 模式替换并运行测试。",
+        philosophy: "测试也要类型诚实。partial fixture 可以方便，但不应该靠断言绕开类型系统。"
+      },
+      {
+        name: "codebase-design",
+        group: "架构与接口",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/codebase-design",
+        value: "提供深模块、seam、adapter、leverage、locality 等共享架构语言。",
+        functionText: "帮助设计更深的模块、更小的接口和更可测试的 seam。",
+        workflow: "用固定术语分析模块深浅、接口负担、测试表面和维护 locality，再指导重构选择。",
+        philosophy: "架构讨论先统一词汇。深模块把大量行为藏在小接口后，让调用方和测试都更省力。"
+      },
+      {
+        name: "design-an-interface",
+        group: "架构与接口",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/design-an-interface",
+        value: "防止第一个接口设计被过早锁死。",
+        functionText: "并行生成多个完全不同的模块接口方案，再比较和合成。",
+        workflow: "收集 caller、操作和约束，启动 3 个以上 sub-agent 产出不同设计，按 criteria 比较。",
+        philosophy: "Design It Twice。好接口来自选择，而不是脑中冒出的第一个形状。"
+      },
+      {
+        name: "improve-codebase-architecture",
+        group: "架构与接口",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/improve-codebase-architecture",
+        value: "把架构摩擦可视化成可选择的 deepening opportunities。",
+        functionText: "扫描代码库，生成 HTML 报告，再围绕用户选择的候选点进入 grilling。",
+        workflow: "先读 domain 和 design vocabulary，用探索 agent 找浅模块和摩擦点，生成候选报告并逐项追问。",
+        philosophy: "架构改进不是泛泛重构，而是把浅模块变深，让系统更可测试、更适合 AI 导航。"
+      },
+      {
+        name: "setup-matt-pocock-skills",
+        group: "仓库操作",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/setup-matt-pocock-skills",
+        value: "给工程 skill 补齐 repo 级单一事实源。",
+        functionText: "配置 issue tracker、triage labels 和 domain docs 布局，并写入 AGENTS.md/docs/agents。",
+        workflow: "探索现有 repo，一次只问一个配置选择，确认后写项目约定文档。",
+        philosophy: "skill 需要仓库契约。没有 issue、标签、domain docs 的共同约定，后续自动化会各自猜。"
+      },
+      {
+        name: "setup-pre-commit",
+        group: "仓库操作",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/setup-pre-commit",
+        value: "把格式化、类型检查和测试前移到 commit 之前。",
+        functionText: "安装 Husky、lint-staged、Prettier，并创建 pre-commit hook。",
+        workflow: "检测包管理器，安装 dev deps，初始化 Husky，写 lint-staged 和 Prettier 配置，验证并提交。",
+        philosophy: "主线健康靠自动门禁，不靠人每次想起来手跑。"
+      },
+      {
+        name: "git-guardrails-claude-code",
+        group: "仓库操作",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/git-guardrails-claude-code",
+        value: "防止代理误执行破坏性 git 命令。",
+        functionText: "为 Claude Code 配置 PreToolUse hook，阻止 push、reset --hard、clean、branch -D 等命令。",
+        workflow: "询问项目级或全局级安装，复制 hook 脚本，写 settings，按危险命令验证阻断。",
+        philosophy: "权限边界要靠工具执行，而不是靠每次提醒模型记住。"
+      },
+      {
+        name: "wizard",
+        group: "仓库操作",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/wizard",
+        value: "把一次性手工流程变成可跟随、可确认、可写入环境变量的交互脚本。",
+        functionText: "生成 bash wizard，引导人打开 URL、复制值、写 .env 或 GitHub secrets。",
+        workflow: "先盘点步骤和值来源，确认每个 stage，再套用模板生成脚本并验证。",
+        philosophy: "AI 不应该凭空代替人点击第三方后台，但可以把人必须做的步骤变成可靠导游。"
+      },
+      {
+        name: "scaffold-exercises",
+        group: "仓库操作",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/scaffold-exercises",
+        value: "快速生成符合课程仓库 lint 规则的练习骨架。",
+        functionText: "创建 section、exercise、problem/solution/explainer 和 readme 结构。",
+        workflow: "按编号和 dash-case 命名目录，写非空 readme，运行 lint，最后提交。",
+        philosophy: "教学内容的文件形状应该标准化，避免每次新建练习都重新踩 lint 和链接规则。"
+      },
+      {
+        name: "handoff",
+        group: "上下文交接",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/handoff",
+        value: "把当前会话压缩成另一个 agent 可继续的交接文档。",
+        functionText: "生成 handoff summary，引用已有 artifacts，列出建议 skill，并保存到临时目录。",
+        workflow: "提炼目标、当前状态、文件路径、下一步、风险和建议 skill；敏感信息必须脱敏。",
+        philosophy: "交接文档应该指向事实源，而不是复制所有内容。目标是减少新会话冷启动成本。"
+      },
+      {
+        name: "claude-handoff",
+        group: "上下文交接",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/claude-handoff",
+        value: "把交接直接变成一个后台 Claude agent 任务。",
+        functionText: "写 handoff summary，并用 `claude --bg --name` 启动后台 agent。",
+        workflow: "总结当前会话，附建议 skill，避免重复已有 artifacts，脱敏后作为后台 agent prompt。",
+        philosophy: "当工作可以并行时，交接不必停在文档。后台 agent 可以立即接手一个明确焦点。"
+      },
+      {
+        name: "loop-me",
+        group: "上下文交接",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/loop-me",
+        value: "把对规格的追问变成持续循环，而不是一次问答。",
+        functionText: "围绕待建内容反复 grill 用户，直到规格、约束和验收条件足够清楚。",
+        workflow: "读取现有上下文，提出下一组最关键问题，吸收回答后继续收窄。",
+        philosophy: "规格不是一次性写完的。循环追问让模糊点逐步收敛，并减少实现前的隐性假设。"
+      },
+      {
+        name: "teach",
+        group: "知识与写作",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/teach",
+        value: "把一个概念教到用户能操作，而不是只给定义。",
+        functionText: "根据用户目标组织解释、例子、练习和反馈。",
+        workflow: "先判断用户起点和学习目标，再分层讲解，穿插检查理解和实践任务。",
+        philosophy: "教学的单位不是信息，而是可迁移的能力。解释要围绕用户下一步能做什么。"
+      },
+      {
+        name: "edit-article",
+        group: "知识与写作",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/edit-article",
+        value: "让已有文章更清楚、更有顺序、更可读。",
+        functionText: "按 heading 切分文章，检查信息依赖，再逐节重写和压紧段落。",
+        workflow: "先确认章节结构，再一节一节改写；每段控制长度并维护依赖顺序。",
+        philosophy: "文章是信息 DAG。读者必须先拿到依赖概念，后面的论证才能成立。"
+      },
+      {
+        name: "writing-fragments",
+        group: "知识与写作",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/writing-fragments",
+        value: "在还没确定结构时扩大素材空间。",
+        functionText: "通过追问不断采集可进入文章的 fragment，写入一个 Markdown 文件。",
+        workflow: "不做大纲，不承诺结构；从第一句话开始捕捉 fragment，持续追加到素材文件。",
+        philosophy: "探索阶段的目标是发现可能性，不是过早排序。fragment 只需要作者能读懂并觉得有价值。"
+      },
+      {
+        name: "writing-shape",
+        group: "知识与写作",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/writing-shape",
+        value: "把固定素材塑造成完整文章。",
+        functionText: "读取 raw material，确认读者已知概念，选择 opening，然后逐段生长文章。",
+        workflow: "先读完整素材，定 grounded concepts，给 2 到 3 个 opening，用户选定后逐段写入目标文档。",
+        philosophy: "写作是 exploit。素材已固定后，关键是选择路径，并保证每段只依赖已经被 ground 的概念。"
+      },
+      {
+        name: "writing-beats",
+        group: "知识与写作",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/writing-beats",
+        value: "把素材组织成一条 beat-by-beat 的阅读旅程。",
+        functionText: "每次提出几个可能的下一 beat，让用户选择，然后把选中的 beat 写入文章。",
+        workflow: "确定读者已知概念，提供开场 beats，用户选一个；之后每轮从当前 grounded set 推进。",
+        philosophy: "文章可以像 choose-your-own-adventure 一样生长。每个 beat 都负责推进旅程并 ground 新概念。"
+      },
+      {
+        name: "writing-great-skills",
+        group: "知识与写作",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/writing-great-skills",
+        value: "指导如何写出可预测、低噪声、可维护的 skill。",
+        functionText: "定义 model-invoked/user-invoked、context load、cognitive load、information hierarchy、leading words 等原则。",
+        workflow: "用 invocation、description、split、pruning、failure modes 等维度审查或改写 skill。",
+        philosophy: "skill 的目标不是输出固定答案，而是提高过程可预测性。每个词都要为触发或执行服务。"
+      },
+      {
+        name: "ubiquitous-language",
+        group: "知识与写作",
+        invocation: "显式调用",
+        location: "project",
+        path: ".agents/skills/ubiquitous-language",
+        value: "把会话里的领域词变成 DDD 风格 glossary。",
+        functionText: "扫描名词、动词和概念，识别歧义、同义词和过载词，并写入 UBIQUITOUS_LANGUAGE.md。",
+        workflow: "提取术语，提出 canonical choices，标记 ambiguities，输出 glossary 和摘要。",
+        philosophy: "语言一致性是协作基础。先统一词，再写代码、issue 和文档。"
+      },
+      {
+        name: "obsidian-vault",
+        group: "知识与写作",
+        invocation: "自动触发",
+        location: "project",
+        path: ".agents/skills/obsidian-vault",
+        value: "把长期知识管理接入 Obsidian vault，而不是散落在聊天里。",
+        functionText: "搜索、创建和组织 vault note，使用 title case、wikilinks 和 index notes。",
+        workflow: "按文件名或内容搜索，创建新 note 时使用 wikilinks 关联依赖和 index。",
+        philosophy: "笔记系统靠链接和索引，而不是深层文件夹。知识应该能被再次发现。"
+      }
+    ];
+
+    const categories = ["全部", "路线选择", "发现与建模", "规格与切片", "实现与验证", "架构与接口", "仓库操作", "上下文交接", "知识与写作"];
+    const grid = document.getElementById("skillGrid");
+    const chips = document.getElementById("chips");
+    const search = document.getElementById("search");
+    const emptyState = document.getElementById("emptyState");
+    const visibleCount = document.getElementById("visibleCount");
+    const totalCount = document.getElementById("totalCount");
+    const manualCount = document.getElementById("manualCount");
+    const globalCount = document.getElementById("globalCount");
+    let activeCategory = "全部";
+
+    function renderChips() {
+      chips.innerHTML = categories.map((category) => {
+        const active = category === activeCategory ? " active" : "";
+        return `<button class="chip${active}" data-category="${category}">${category}</button>`;
+      }).join("");
+    }
+
+    function card(skill) {
+      const invocationClass = skill.invocation === "显式调用" ? "manual" : "auto";
+      const locationClass = skill.location === "global" ? "global" : "project";
+      const locationText = skill.location === "global" ? "全局" : "项目";
+      return `
+        <article class="skill-card" data-name="${escapeAttr(skill.name)}" data-group="${escapeAttr(skill.group)}" data-search="${escapeAttr(Object.values(skill).join(" ").toLowerCase())}">
+          <header class="card-head">
+            <div>
+              <h3>${skill.name}</h3>
+              <div class="path">${skill.path}</div>
+            </div>
+            <span class="tag ${invocationClass}">${skill.invocation}</span>
+          </header>
+          <div class="meta-row">
+            <span class="tag">${skill.group}</span>
+            <span class="tag ${locationClass}">${locationText}</span>
+          </div>
+          <div class="card-body">
+            <div class="slot"><b>真正价值</b><p>${skill.value}</p></div>
+            <div class="slot"><b>核心功能</b><p>${skill.functionText}</p></div>
+            <div class="slot"><b>工作流程</b><p>${skill.workflow}</p></div>
+            <div class="slot"><b>设计理念</b><p>${skill.philosophy}</p></div>
+          </div>
+        </article>
+      `;
+    }
+
+    function escapeAttr(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("\"", "&quot;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function renderCards() {
+      grid.innerHTML = skills
+        .sort((a, b) => a.group.localeCompare(b.group, "zh-CN") || a.name.localeCompare(b.name))
+        .map(card)
+        .join("");
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = search.value.trim().toLowerCase();
+      let count = 0;
+      document.querySelectorAll(".skill-card").forEach((node) => {
+        const categoryMatch = activeCategory === "全部" || node.dataset.group === activeCategory;
+        const searchMatch = !q || node.dataset.search.includes(q);
+        const visible = categoryMatch && searchMatch;
+        node.classList.toggle("hidden", !visible);
+        if (visible) count += 1;
+      });
+      visibleCount.textContent = count;
+      emptyState.classList.toggle("active", count === 0);
+    }
+
+    totalCount.textContent = skills.length;
+    manualCount.textContent = skills.filter((skill) => skill.invocation === "显式调用").length;
+    globalCount.textContent = skills.filter((skill) => skill.location === "global").length;
+
+    renderChips();
+    renderCards();
+
+    chips.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      renderChips();
+      applyFilters();
+    });
+
+    search.addEventListener("input", applyFilters);
+    document.getElementById("clearSearch").addEventListener("click", () => {
+      search.value = "";
+      search.focus();
+      applyFilters();
+    });
+
+    document.querySelectorAll("[data-view]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-view]").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        grid.classList.toggle("compact", button.dataset.view === "compact");
+      });
+    });
+  </script>
+</body>
+</html>

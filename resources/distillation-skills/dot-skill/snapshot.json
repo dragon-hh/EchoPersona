@@ -1,0 +1,8 @@
+{
+  "name": "dot-skill",
+  "source": ".scratch/research/distillation-skills/colleague-skill",
+  "commitDate": "2026-06-01T16:02:56+08:00",
+  "upstream": "titanwings/colleague-skill",
+  "commit": "47039d08fcf0330794caea14efdb5e183348f7bb",
+  "vendoredAt": "2026-07-05"
+}

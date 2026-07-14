@@ -1,0 +1,31 @@
+{
+  "name": "mindmirror",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "MindMirror Electron walking skeleton.",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "acceptance:mvp": "npm run acceptance:mvp:service && npm run build && npm run smoke:electron",
+    "acceptance:mvp:service": "vitest run src/main/mvpAcceptanceFlow.test.ts",
+    "test:watch": "vitest",
+    "smoke:electron": "node scripts/smoke-electron.mjs"
+  },
+  "dependencies": {
+    "sql.js": "^1.14.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "@types/sql.js": "^1.4.11",
+    "electron": "^43.0.0",
+    "electron-vite": "^5.0.0",
+    "typescript": "^6.0.3",
+    "vite": "^7.3.6",
+    "vitest": "^4.1.9"
+  }
+}

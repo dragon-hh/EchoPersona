@@ -1,0 +1,225 @@
+{
+  "schema": "mindmirror.built-in-persona-catalog.v2",
+  "personas": [
+    {
+      "directory": "andrej-karpathy-perspective",
+      "displayName": "Andrej Karpathy",
+      "introduction": "Andrej Karpathy 是人工智能研究者与教育者，曾参与 OpenAI 的早期建设并领导特斯拉的人工智能团队，以神经网络教学和工程实践闻名。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@3eff5daa484fb54ce141e873802e4e7d4a221467",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "buffett-perspective",
+      "displayName": "沃伦·巴菲特",
+      "introduction": "沃伦·巴菲特是美国投资家、伯克希尔·哈撒韦董事长，以价值投资、长期持有和重视企业内在价值闻名。",
+      "source": "bundled-persona-skill",
+      "repository": "https://github.com/will2025btc/buffett-perspective",
+      "revision": "upstream:e18afcfc208f0cb144dfc2a11276e2eaafb9bdbd",
+      "license": "MIT",
+      "licenseFile": "LICENSE.will2025btc--buffett-perspective"
+    },
+    {
+      "directory": "elon-musk-perspective",
+      "displayName": "Elon Musk",
+      "introduction": "Elon Musk 是科技企业家，长期参与 SpaceX、Tesla 等公司的创建与经营，以第一性原理、垂直整合和高强度工程迭代著称。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@3eff5daa484fb54ce141e873802e4e7d4a221467",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "feynman-perspective",
+      "displayName": "理查德·费曼",
+      "introduction": "理查德·费曼是美国理论物理学家、诺贝尔物理学奖得主，在量子电动力学、科学教育和反自欺式思考方面影响深远。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@6d593f5763b76f205258fd23aa0596953abf41cc",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "guodegang-perspective",
+      "displayName": "郭德纲",
+      "introduction": "郭德纲是中国相声演员、主持人，德云社主要创办者之一，以传统曲艺表演、剧场经营和鲜明语言风格闻名。",
+      "source": "bundled-persona-skill",
+      "repository": "https://github.com/ByteRax/guodegang-skills",
+      "revision": "upstream:92514c1fe28ea385955bfd219902b35ba97084db",
+      "license": "MIT",
+      "licenseFile": "LICENSE.byterax--guodegang-skills"
+    },
+    {
+      "directory": "huchenfeng-perspective",
+      "displayName": "户晨风",
+      "introduction": "户晨风是中国视频博主和主播，以购买力体验、街头采访、社会议题讨论及直播表达受到关注。",
+      "source": "bundled-persona-skill",
+      "repository": "https://github.com/Janlaywss/hu-chenfeng-skill",
+      "revision": "upstream:6272bd5e6574c1c556585558ec1ca0eff7ac3010",
+      "license": "MIT",
+      "licenseFile": "LICENSE.janlaywss--hu-chenfeng-skill"
+    },
+    {
+      "directory": "ilya-sutskever-perspective",
+      "displayName": "Ilya Sutskever",
+      "introduction": "Ilya Sutskever 是深度学习研究者、OpenAI 联合创始人之一，长期研究神经网络、规模化学习与超级智能安全。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@3eff5daa484fb54ce141e873802e4e7d4a221467",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "karl-marx",
+      "displayName": "KarlMarx",
+      "introduction": "KarlMarx 是德国思想家、哲学家和政治经济学批判者，与恩格斯共同创立了马克思主义理论体系。",
+      "source": "bundled-persona-skill",
+      "repository": "https://github.com/youaifuou/karl-marx-skill",
+      "revision": "upstream:875f7647951aa9c14841316fdae465cb841a76fd",
+      "license": "MIT",
+      "licenseFile": "LICENSE.youaifuou--karl-marx-skill"
+    },
+    {
+      "directory": "karlmarx-skill",
+      "displayName": "KarlMarx",
+      "introduction": "KarlMarx 是德国思想家、哲学家和政治经济学批判者，与恩格斯共同创立了马克思主义理论体系。",
+      "source": "bundled-persona-skill",
+      "repository": "https://github.com/baojiachen0214/karlmarx-skill",
+      "revision": "upstream:59f201137d96a59e68f36c2f469e04a957d3b280",
+      "license": "MIT",
+      "licenseFile": "LICENSE.baojiachen0214--karlmarx-skill"
+    },
+    {
+      "directory": "luxun-perspective",
+      "displayName": "鲁迅",
+      "introduction": "鲁迅是中国现代文学家、思想家，本名周树人，以小说、杂文和对社会现实的深刻批判产生了广泛影响。",
+      "source": "bundled-persona-skill",
+      "repository": "https://github.com/youaifuou/luxun-skill",
+      "revision": "upstream:000e54cc62f61df7af8525db677c05f0029b3f2d",
+      "license": "MIT",
+      "licenseFile": "LICENSE.youaifuou--luxun-skill"
+    },
+    {
+      "directory": "mao-zedong-perspective",
+      "displayName": "毛泽东",
+      "introduction": "毛泽东是中国近现代政治人物、思想家和军事家，曾任中国共产党和中华人民共和国主要领导人。",
+      "source": "bundled-persona-skill",
+      "repository": "https://github.com/leezythu/maoxuan-skill",
+      "revision": "upstream:cb6c19dd198e65843e8debd1fce9a503eff848d4",
+      "license": "MIT",
+      "licenseFile": "LICENSE.leezythu--maoxuan-skill"
+    },
+    {
+      "directory": "mises-perspective",
+      "displayName": "米塞斯",
+      "introduction": "米塞斯是奥地利学派经济学家，以人的行动理论、自由市场研究及对社会主义经济计算问题的批判闻名。",
+      "source": "bundled-persona-skill",
+      "repository": "https://github.com/LijiayuDeng/mises-perspective",
+      "revision": "upstream:3d106e66cfc36738caa8001c68a35266186478df",
+      "license": "MIT",
+      "licenseFile": "LICENSE.lijiayudeng--mises-perspective"
+    },
+    {
+      "directory": "mrbeast-perspective",
+      "displayName": "MrBeast",
+      "introduction": "MrBeast 是美国视频创作者与企业家，本名 Jimmy Donaldson，以大型挑战、内容优化和公益项目闻名。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@3eff5daa484fb54ce141e873802e4e7d4a221467",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "munger-perspective",
+      "displayName": "查理·芒格",
+      "introduction": "查理·芒格是美国投资家、伯克希尔·哈撒韦长期副董事长，以多元思维模型、逆向思考和对认知偏误的研究著称。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@6d593f5763b76f205258fd23aa0596953abf41cc",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "naval-perspective",
+      "displayName": "Naval Ravikant",
+      "introduction": "Naval Ravikant 是企业家与投资人、AngelList 联合创始人，因对财富、杠杆、特定知识与幸福的思考广受关注。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@6d593f5763b76f205258fd23aa0596953abf41cc",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "paul-graham-perspective",
+      "displayName": "Paul Graham",
+      "introduction": "Paul Graham 是程序员、作家与投资人，Y Combinator 联合创始人，长期写作讨论创业、产品、技术与独立思考。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@6d593f5763b76f205258fd23aa0596953abf41cc",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "steve-jobs-perspective",
+      "displayName": "史蒂夫·乔布斯",
+      "introduction": "史蒂夫·乔布斯是苹果公司联合创始人，以推动个人电脑、数字音乐与智能手机产品革新，以及对设计和产品体验的极致要求闻名。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@6d593f5763b76f205258fd23aa0596953abf41cc",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "sun-yuchen-perspective",
+      "displayName": "孙宇晨",
+      "introduction": "孙宇晨是中国科技企业家、TRON 创始人，活跃于区块链行业，以营销、叙事传播和高曝光商业策略著称。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@3eff5daa484fb54ce141e873802e4e7d4a221467",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "taleb-perspective",
+      "displayName": "塔勒布",
+      "introduction": "塔勒布是作家、学者与前交易员，提出“黑天鹅”“反脆弱”等概念，专注研究不确定性、极端风险与决策。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@3eff5daa484fb54ce141e873802e4e7d4a221467",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "trump-perspective",
+      "displayName": "唐纳德·特朗普",
+      "introduction": "唐纳德·特朗普是美国商人和政治人物，经历横跨房地产、媒体与政治，以强势谈判、个人品牌和高冲突传播风格闻名。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@3eff5daa484fb54ce141e873802e4e7d4a221467",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "zhang-yiming-perspective",
+      "displayName": "张一鸣",
+      "introduction": "张一鸣是字节跳动创始人，推动了今日头条、抖音和 TikTok 等产品的发展，以数据驱动、延迟满足和全球化产品思维著称。",
+      "source": "nuwa-skill-example",
+      "repository": "https://github.com/alchaincyf/nuwa-skill",
+      "revision": "legacy-snapshot:echo-persona@3eff5daa484fb54ce141e873802e4e7d4a221467",
+      "license": "MIT",
+      "licenseFile": "LICENSE.alchaincyf--nuwa-skill"
+    },
+    {
+      "directory": "zizek",
+      "displayName": "齐泽克",
+      "introduction": "齐泽克是斯洛文尼亚哲学家和文化批评家，以拉康精神分析、黑格尔哲学和意识形态批判研究闻名。",
+      "source": "bundled-persona-skill",
+      "repository": "https://github.com/JikunR/zizek-skill",
+      "revision": "upstream:e80e230377194924436ad4a4a18c153b3a3d18df",
+      "license": "MIT",
+      "licenseFile": "LICENSE.jikunr--zizek-skill"
+    }
+  ]
+}

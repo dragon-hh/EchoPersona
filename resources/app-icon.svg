@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MindMirror icon">
+  <defs>
+    <linearGradient id="base" x1="88" y1="56" x2="424" y2="456" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18312f"/>
+      <stop offset="1" stop-color="#11211f"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#06110f" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="18" y="18" width="476" height="476" rx="112" fill="url(#base)"/>
+  <rect x="22" y="22" width="468" height="468" rx="108" fill="none" stroke="#d3ebda" stroke-opacity=".55" stroke-width="8"/>
+  <g filter="url(#soft)">
+    <path d="M94 170a58 58 0 0 1 58-58h114a58 58 0 0 1 58 58v64a58 58 0 0 1-58 58h-72l-96 54 46-58a58 58 0 0 1-50-57z" fill="#27bd6f"/>
+    <path d="M188 268a58 58 0 0 1 58-58h114a58 58 0 0 1 58 58v64a58 58 0 0 1-58 58h-50l104 54-52-58H246a58 58 0 0 1-58-58z" fill="#efc752"/>
+  </g>
+  <path d="M256 104v304" stroke="#f4faf4" stroke-opacity=".78" stroke-width="9" stroke-linecap="round"/>
+  <path d="M150 184l48 74 48-74 48 74 48-74" fill="none" stroke="#fafcf8" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

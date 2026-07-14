@@ -1,0 +1,15 @@
+node_modules/
+dist/
+out/
+coverage/
+.vite/
+*.log
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.env
+.env.*
+mindmirror-data/
+.scratch/research/
+.superpowers/
+.worktrees/

@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MindMirror Analysis Redesign Prototype</title>
+    <style>
+      :root {
+        --bg: #eef0ed;
+        --panel: #fbfcfa;
+        --panel-2: #f6f8f5;
+        --line: #d9dfd8;
+        --line-soft: #e9ede7;
+        --text: #171d19;
+        --muted: #6a746b;
+        --faint: #919a92;
+        --green: #18a058;
+        --green-soft: #e8f6ed;
+        --amber: #b86d1c;
+        --amber-soft: #fff1dc;
+        --red: #b8483b;
+        --blue: #2468a2;
+        --shadow: 0 16px 42px rgba(22, 32, 26, 0.1);
+        font-family:
+          "Segoe UI Variable", "Microsoft YaHei UI", "Microsoft YaHei",
+          "PingFang SC", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      .titlebar {
+        height: 34px;
+        display: grid;
+        grid-template-columns: 260px 1fr 140px;
+        align-items: center;
+        background: #f7f8f6;
+        border-bottom: 1px solid #e2e5e1;
+        color: #2d3630;
+        font-size: 13px;
+        padding: 0 12px;
+      }
+
+      .window-controls {
+        justify-self: end;
+        display: flex;
+        gap: 18px;
+        color: #424a44;
+      }
+
+      .app {
+        height: calc(100vh - 34px);
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        background: var(--bg);
+      }
+
+      .rail {
+        display: grid;
+        align-content: start;
+        justify-items: center;
+        gap: 24px;
+        padding: 20px 10px;
+        background: #e3e6e3;
+        border-right: 1px solid #d3d8d2;
+      }
+
+      .mark {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 6px;
+        background: #cbd3cd;
+        color: #1f2b24;
+        font-weight: 800;
+      }
+
+      .rail-icon {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: #606861;
+      }
+
+      .rail-icon svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+      }
+
+      .rail-icon.active {
+        color: var(--green);
+        background: #f8faf7;
+        box-shadow: inset 3px 0 0 var(--green);
+      }
+
+      .analysis {
+        display: grid;
+        grid-template-rows: 86px minmax(0, 1fr);
+        min-width: 0;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 16px 26px 14px;
+        background: #fbfcfa;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        margin: 0 0 4px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 25px;
+        line-height: 1.1;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .runtime-pill,
+      .status-pill,
+      .source-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 30px;
+        border: 1px solid #bfdabe;
+        border-radius: 999px;
+        background: var(--green-soft);
+        color: #176d34;
+        font-size: 13px;
+        padding: 5px 11px;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 338px minmax(520px, 1fr) 328px;
+        min-height: 0;
+      }
+
+      .compose,
+      .main,
+      .trace {
+        min-width: 0;
+        min-height: 0;
+        overflow: auto;
+      }
+
+      .compose {
+        display: grid;
+        align-content: start;
+        gap: 14px;
+        padding: 18px;
+        background: var(--panel-2);
+        border-right: 1px solid var(--line);
+      }
+
+      .main {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        background: #f2f4f1;
+      }
+
+      .trace {
+        background: var(--panel);
+        border-left: 1px solid var(--line);
+        padding: 18px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .section-head h2,
+      .trace h2 {
+        font-size: 16px;
+        line-height: 1.2;
+      }
+
+      .small-button,
+      .icon-button {
+        border: 1px solid #cfd8ce;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #263129;
+        min-height: 32px;
+        padding: 0 10px;
+      }
+
+      .primary-button {
+        width: 100%;
+        min-height: 42px;
+        border: 0;
+        border-radius: 7px;
+        background: #1c8f4d;
+        color: #ffffff;
+        font-weight: 750;
+        box-shadow: 0 10px 24px rgba(28, 143, 77, 0.22);
+      }
+
+      .search {
+        height: 36px;
+        width: 100%;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        background: #ffffff;
+        color: var(--text);
+        padding: 0 12px;
+        outline: 0;
+      }
+
+      .target-list,
+      .skill-list,
+      .history-list {
+        display: grid;
+        border: 1px solid var(--line-soft);
+        border-radius: 8px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .target-row,
+      .skill-row,
+      .history-row {
+        display: grid;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        border-bottom: 1px solid var(--line-soft);
+        padding: 9px 10px;
+      }
+
+      .target-row {
+        grid-template-columns: 18px 42px minmax(0, 1fr) auto;
+      }
+
+      .skill-row {
+        grid-template-columns: 18px minmax(0, 1fr) auto;
+      }
+
+      .history-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .target-row:last-child,
+      .skill-row:last-child,
+      .history-row:last-child {
+        border-bottom: 0;
+      }
+
+      .target-row.selected,
+      .skill-row.selected,
+      .history-row.selected {
+        background: var(--green-soft);
+      }
+
+      .avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 750;
+        background:
+          radial-gradient(circle at 70% 20%, #9fd982, transparent 34%),
+          linear-gradient(135deg, #0d7247, #25523f 54%, #6f7e38);
+      }
+
+      .avatar.alt {
+        background:
+          radial-gradient(circle at 30% 25%, #c9b17c, transparent 30%),
+          linear-gradient(135deg, #314658, #8f694e);
+      }
+
+      .line-1 {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 750;
+      }
+
+      .line-2 {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .chip {
+        border: 1px solid #cfd8ce;
+        border-radius: 999px;
+        background: #ffffff;
+        color: #506054;
+        font-size: 12px;
+        padding: 4px 8px;
+      }
+
+      .chip.built-in {
+        border-color: #c6dec4;
+        background: #eef8ee;
+        color: #237435;
+      }
+
+      .hint {
+        display: grid;
+        gap: 6px;
+        border: 1px solid #e5dbbd;
+        border-radius: 8px;
+        background: var(--amber-soft);
+        color: #67410d;
+        font-size: 12px;
+        line-height: 1.45;
+        padding: 10px;
+      }
+
+      textarea {
+        width: 100%;
+        height: 94px;
+        resize: none;
+        border: 1px solid #ced8cc;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #19201b;
+        line-height: 1.5;
+        padding: 10px;
+        outline: 0;
+      }
+
+      .result-head {
+        display: grid;
+        gap: 14px;
+        padding: 20px 22px 16px;
+        background: #fbfcfa;
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        z-index: 1;
+      }
+
+      .run-title {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .run-title h2 {
+        font-size: 22px;
+        line-height: 1.2;
+      }
+
+      .run-subtitle {
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .metric {
+        display: grid;
+        gap: 4px;
+        border: 1px solid var(--line-soft);
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 10px;
+      }
+
+      .metric span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .metric strong {
+        font-size: 16px;
+      }
+
+      .result-body {
+        min-height: 0;
+        overflow: auto;
+        padding: 20px 22px 28px;
+      }
+
+      .verdict {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 150px;
+        gap: 16px;
+        border: 1px solid #d3ded2;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 18px;
+      }
+
+      .verdict h3 {
+        font-size: 19px;
+        line-height: 1.25;
+      }
+
+      .verdict p {
+        margin-top: 8px;
+        color: #3c473f;
+        line-height: 1.65;
+      }
+
+      .confidence {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 8px;
+        border-left: 1px solid var(--line-soft);
+      }
+
+      .confidence strong {
+        font-size: 34px;
+        color: #0f7d42;
+      }
+
+      .confidence span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 240px;
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .evidence-row {
+        display: grid;
+        margin-top: 14px;
+      }
+
+      .block {
+        border: 1px solid var(--line-soft);
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 15px;
+      }
+
+      .block h3 {
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      th {
+        color: var(--muted);
+        font-weight: 700;
+        text-align: left;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--line-soft);
+        padding: 9px 7px;
+        vertical-align: top;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .quote {
+        color: #202922;
+        line-height: 1.45;
+      }
+
+      .meaning {
+        color: #4d5a50;
+        line-height: 1.45;
+      }
+
+      .side-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .side-item {
+        display: grid;
+        gap: 4px;
+        border-left: 3px solid #cbd8ca;
+        padding-left: 10px;
+      }
+
+      .side-item strong {
+        font-size: 13px;
+      }
+
+      .side-item span {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .trace-section {
+        display: grid;
+        gap: 10px;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+
+      .trace-section:last-child {
+        border-bottom: 0;
+      }
+
+      .kv {
+        display: grid;
+        grid-template-columns: 86px minmax(0, 1fr);
+        gap: 9px;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .kv dt {
+        color: var(--muted);
+      }
+
+      .kv dd {
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 10px;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 8px;
+        align-items: start;
+      }
+
+      .step-mark {
+        width: 12px;
+        height: 12px;
+        margin-top: 3px;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 0 1px #b9cfbd;
+      }
+
+      .step strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .step span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .history-list {
+        max-height: 172px;
+      }
+
+      .danger {
+        border-color: #ead1cc;
+        color: var(--red);
+      }
+
+      @media (max-width: 1100px) {
+        .layout {
+          grid-template-columns: 310px minmax(0, 1fr);
+        }
+
+        .trace {
+          display: none;
+        }
+
+        .summary-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="titlebar">
+      <div>MindMirror</div>
+      <div></div>
+      <div class="window-controls"><span>—</span><span>□</span><span>×</span></div>
+    </div>
+
+    <main class="app">
+      <aside class="rail" aria-label="主导航">
+        <div class="mark">M</div>
+        <button class="rail-icon" title="聊天">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 6.8C5 5.3 6.3 4 7.8 4h8.4C17.7 4 19 5.3 19 6.8v5.4c0 1.5-1.3 2.8-2.8 2.8H11l-4.6 3.4V15h-1C3.9 15 3 13.7 3 12.2V6.8Z" />
+          </svg>
+        </button>
+        <button class="rail-icon active" title="分析">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 18.5h16" />
+            <path d="M7 15V9" />
+            <path d="M12 15V5" />
+            <path d="M17 15v-3" />
+          </svg>
+        </button>
+        <button class="rail-icon" title="设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 8.3a3.7 3.7 0 1 1 0 7.4 3.7 3.7 0 0 1 0-7.4Z" />
+            <path d="M18.2 13.2c.1-.4.1-.8.1-1.2s0-.8-.1-1.2l2-1.5-2-3.4-2.4 1a8 8 0 0 0-2.1-1.2L13.4 3H9.6l-.4 2.7c-.7.3-1.4.7-2.1 1.2l-2.4-1-2 3.4 2 1.5c-.1.4-.1.8-.1 1.2s0 .8.1 1.2l-2 1.5 2 3.4 2.4-1c.6.5 1.3.9 2.1 1.2l.4 2.7h3.8l.4-2.7c.7-.3 1.4-.7 2.1-1.2l2.4 1 2-3.4-2.1-1.5Z" />
+          </svg>
+        </button>
+      </aside>
+
+      <section class="analysis" aria-label="聊天记录分析">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">WECHAT ANALYSIS</p>
+            <h1>聊天记录分析</h1>
+          </div>
+          <div class="top-actions">
+            <span class="source-pill">2 个对象 · 2,957 条消息</span>
+            <span class="runtime-pill">Codex <span class="dot"></span></span>
+          </div>
+        </header>
+
+        <div class="layout">
+          <aside class="compose" aria-label="新建分析">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">TARGETS</p>
+                <h2>分析对象</h2>
+              </div>
+              <button class="small-button">同步记录</button>
+            </div>
+            <input class="search" value="Alex / 傲哥" aria-label="搜索好友或群聊" />
+            <div class="target-list">
+              <label class="target-row selected">
+                <input type="checkbox" checked />
+                <span class="avatar">A</span>
+                <span>
+                  <span class="line-1">@ Alex</span>
+                  <span class="line-2">2,957 条 · 今天 11:26</span>
+                </span>
+                <span class="chip">好友</span>
+              </label>
+              <label class="target-row">
+                <input type="checkbox" />
+                <span class="avatar alt">傲</span>
+                <span>
+                  <span class="line-1">@ 傲哥</span>
+                  <span class="line-2">未读取消息</span>
+                </span>
+                <span class="chip">好友</span>
+              </label>
+            </div>
+            <div class="hint">
+              <strong>缓存状态</strong>
+              <span>Alex 已有本地 Raw Chat Cache；傲哥需要先同步后才能进入 Analysis Source Package。</span>
+            </div>
+
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">SKILLS</p>
+                <h2>分析类型</h2>
+              </div>
+              <button class="small-button">导入类型</button>
+            </div>
+            <div class="skill-list">
+              <label class="skill-row">
+                <input type="radio" name="skill" />
+                <span>
+                  <span class="line-1">自由分析</span>
+                  <span class="line-2">直接按你的指令分析</span>
+                </span>
+                <span></span>
+              </label>
+              <label class="skill-row selected">
+                <input type="radio" name="skill" checked />
+                <span>
+                  <span class="line-1">Purchase Need / Commercial Intent</span>
+                  <span class="line-2">购买需求、预算、异议、下一步</span>
+                </span>
+                <span class="chip built-in">内置</span>
+              </label>
+              <label class="skill-row">
+                <input type="radio" name="skill" />
+                <span>
+                  <span class="line-1">Relationship / Affection</span>
+                  <span class="line-2">关系投入、反证、下一步沟通</span>
+                </span>
+                <span class="chip built-in">内置</span>
+              </label>
+            </div>
+
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">INSTRUCTION</p>
+                <h2>补充问题</h2>
+              </div>
+            </div>
+            <textarea aria-label="自由指令">重点判断他是否愿意为 AI / OpenClaw / 飞书自动化 / 多 Agent 系统搭建与运维服务付费，并给出下一步沟通建议。</textarea>
+            <button class="primary-button">开始分析</button>
+
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">HISTORY</p>
+                <h2>最近结果</h2>
+              </div>
+            </div>
+            <div class="history-list">
+              <button class="history-row selected">
+                <span>
+                  <span class="line-1">购买意图分析</span>
+                  <span class="line-2">Alex · 今天 11:26</span>
+                </span>
+                <span class="status-pill">已完成</span>
+              </button>
+              <button class="history-row">
+                <span>
+                  <span class="line-1">自由分析</span>
+                  <span class="line-2">李智杰 · 昨天 23:10</span>
+                </span>
+                <span class="chip">已完成</span>
+              </button>
+            </div>
+          </aside>
+
+          <section class="main" aria-label="分析结果">
+            <header class="result-head">
+              <div class="run-title">
+                <div>
+                  <p class="eyebrow">COMPLETED RESULT</p>
+                  <h2>Purchase Need / Commercial Intent Analysis</h2>
+                  <p class="run-subtitle">对象：Alex · 运行：Codex · 生成于 2026-07-09 11:26</p>
+                </div>
+                <span class="status-pill">已完成</span>
+              </div>
+              <div class="summary-grid">
+                <div class="metric"><span>结论</span><strong>高购买意图</strong></div>
+                <div class="metric"><span>置信度</span><strong>高</strong></div>
+                <div class="metric"><span>关键证据</span><strong>6 条</strong></div>
+                <div class="metric"><span>待确认</span><strong>2 项</strong></div>
+              </div>
+            </header>
+
+            <div class="result-body">
+              <section class="verdict">
+                <div>
+                  <h3>Alex 对“AI / OpenClaw / 飞书自动化 / 多 Agent 系统搭建与运维服务”表现出明确的高购买意图。</h3>
+                  <p>
+                    聊天中同时出现需求描述、询价、接受报价、转账、追加需求、订阅/充值、紧急交付时间和预算已批准等信号。建议下一步直接进入交付范围确认，而不是继续泛泛介绍产品能力。
+                  </p>
+                </div>
+                <div class="confidence">
+                  <strong>High</strong>
+                  <span>confidence</span>
+                </div>
+              </section>
+
+              <div class="evidence-row">
+                <section class="block">
+                  <h3>关键证据</h3>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th style="width: 108px">时间 / 说话人</th>
+                        <th>消息证据</th>
+                        <th style="width: 190px">含义</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>07/09 10:14<br />Alex</td>
+                        <td class="quote">“这个飞书自动化能帮我把客户跟进和报价提醒串起来吗？”</td>
+                        <td class="meaning">明确业务场景，不是泛兴趣。</td>
+                      </tr>
+                      <tr>
+                        <td>07/09 10:31<br />Alex</td>
+                        <td class="quote">“如果 OpenClaw 多 Agent 能稳定跑，按项目怎么收费？”</td>
+                        <td class="meaning">主动询价，进入采购比较。</td>
+                      </tr>
+                      <tr>
+                        <td>07/09 10:52<br />Alex</td>
+                        <td class="quote">“预算这边批了，先做一个最小闭环。”</td>
+                        <td class="meaning">预算和决策权信号强。</td>
+                      </tr>
+                      <tr>
+                        <td>07/09 11:03<br />Alex</td>
+                        <td class="quote">“今天能不能先把 Codex 和飞书那条链路接上？”</td>
+                        <td class="meaning">存在紧急时间窗口。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+
+              </div>
+
+              <div class="content-grid">
+                <aside class="block">
+                  <h3>下一步沟通</h3>
+                  <div class="side-list">
+                    <div class="side-item">
+                      <strong>先确认交付边界</strong>
+                      <span>“我先按客户跟进、报价提醒、异常通知三个场景做最小闭环，可以吗？”</span>
+                    </div>
+                    <div class="side-item">
+                      <strong>锁定验收标准</strong>
+                      <span>把成功标准写成可验证事件：触发条件、输出位置、失败日志。</span>
+                    </div>
+                    <div class="side-item">
+                      <strong>补问权限</strong>
+                      <span>确认飞书、微信、本地 runtime 的账号与数据访问范围。</span>
+                    </div>
+                  </div>
+                </aside>
+                <section class="block">
+                  <h3>痛点 / 预算 / 异议</h3>
+                  <table>
+                    <tbody>
+                      <tr>
+                        <td style="width: 120px">痛点</td>
+                        <td>客户跟进分散、报价提醒靠人工、多 Agent 稳定性需要运维。</td>
+                      </tr>
+                      <tr>
+                        <td>预算</td>
+                        <td>聊天中已有“预算批了”和“先做最小闭环”，但未见完整预算上限。</td>
+                      </tr>
+                      <tr>
+                        <td>异议</td>
+                        <td>主要担心稳定性、权限和交付速度；没有明显价格异议。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+                <aside class="block">
+                  <h3>缺失信息</h3>
+                  <div class="side-list">
+                    <div class="side-item">
+                      <strong>预算上限</strong>
+                      <span>已有预算批准，但未说明一次性预算或月度运维预算。</span>
+                    </div>
+                    <div class="side-item">
+                      <strong>最终决策人</strong>
+                      <span>Alex 可能能推动，但需确认是否还有审批人。</span>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <aside class="trace" aria-label="运行追踪">
+            <section class="trace-section">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">TRACE</p>
+                  <h2>运行与材料</h2>
+                </div>
+                <button class="small-button danger">删除</button>
+              </div>
+              <dl class="kv">
+                <dt>Runtime</dt>
+                <dd>Codex</dd>
+                <dt>Session</dt>
+                <dd>019f4283-analysis-run</dd>
+                <dt>消息数</dt>
+                <dd>2,957</dd>
+                <dt>状态</dt>
+                <dd>completed</dd>
+                <dt>材料</dt>
+                <dd>C:\Users\PC\AppData\Roaming\mindmirror\analysis-source-packages\wechat\wx-cli\a3hpZF80...</dd>
+              </dl>
+            </section>
+
+            <section class="trace-section">
+              <p class="eyebrow">SOURCE PACKAGE</p>
+              <dl class="kv">
+                <dt>summary</dt>
+                <dd>summary.md</dd>
+                <dt>messages</dt>
+                <dd>messages.jsonl</dd>
+                <dt>metadata</dt>
+                <dd>metadata.json</dd>
+                <dt>范围</dt>
+                <dd>2026-07-01 至 2026-07-09</dd>
+              </dl>
+            </section>
+
+            <section class="trace-section">
+              <p class="eyebrow">RUN LOG</p>
+              <div class="timeline">
+                <div class="step">
+                  <span class="step-mark"></span>
+                  <span><strong>创建 Analysis Run</strong><span>11:26:43 · running</span></span>
+                </div>
+                <div class="step">
+                  <span class="step-mark"></span>
+                  <span><strong>生成 Source Package</strong><span>summary.md / messages.jsonl / metadata.json</span></span>
+                </div>
+                <div class="step">
+                  <span class="step-mark"></span>
+                  <span><strong>调用 Codex runtime</strong><span>danger-full-access · invocationKind=analysis</span></span>
+                </div>
+                <div class="step">
+                  <span class="step-mark"></span>
+                  <span><strong>写入结果</strong><span>11:28:02 · completed</span></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="trace-section">
+              <p class="eyebrow">为什么这样设计</p>
+              <div class="side-list">
+                <div class="side-item">
+                  <strong>主视图放结论</strong>
+                  <span>用户打开历史结果时，第一眼要知道值不值得继续看。</span>
+                </div>
+                <div class="side-item">
+                  <strong>证据和结论不分离</strong>
+                  <span>分析类型都要求 evidence-first，证据表不能被折叠到角落。</span>
+                </div>
+                <div class="side-item">
+                  <strong>保留可追踪性</strong>
+                  <span>Runtime、Source Package、session、状态流单独成列，方便排查失败。</span>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
